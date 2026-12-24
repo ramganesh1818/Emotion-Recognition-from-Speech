@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToneLab · Speech emotion recognition</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2Q7 5 4 5v6q0 7 8 11 8-4 8-11V5q-3 0-8-3zM9 12l2 2 4-5"/></symbol>
+</svg>
+<header><div class="line wrap">
+<div class="brand"><svg viewBox="0 0 32 32"><path d="M4 14v5m6-11v16m6-21v26m6-18v11m6-9v5"/></svg>ToneLab</div>
+<div class="status"><svg><use href="#shield"/></svg>Runs on your device</div>
+<button id="details">Model details <svg style="width:16px;height:16px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></button>
+</div></header>
+<main class="wrap">
+<h1>Speech emotion recognition</h1>
+<p class="intro">Record a sentence or choose an audio clip to compare three emotional tones.</p>
+<section class="grid">
+<article class="panel input">
+<h2>Speech input</h2>
+<div class="actions">
+<button id="record"><svg><use href="#mic"/></svg><span>Record voice</span></button>
+<button id="upload"><svg><use href="#up"/></svg>Open audio</button>
+<input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm" hidden>
+</div>
+<p class="hint" id="hint">Try 2–5 seconds of clear speech. Maximum 12 seconds.</p>
+<p id="error" role="alert" hidden></p>
+<div class="deck">
+<div class="track"><strong id="name">Loading audio…</strong><span id="duration"></span></div>
+<div class="preview"><button id="toggle" title="Play audio" aria-label="Play audio" disabled><svg><use id="playIcon" href="#play"/></svg></button><canvas id="wave" aria-label="Audio waveform"></canvas></div>
+<audio id="audio"></audio>
+</div>
+<h3>Try an example</h3>
+<div class="samples">
+<button data-index="0"><i></i>Happy</button>
+<button data-index="1"><i></i>Sad</button>
+<button data-index="2"><i></i>Angry</button>
+</div>
+<p class="hint">Same actor, same sentence, three different deliveries.</p>
+</article>
+<article class="panel result" aria-live="polite">
+<h2>Prediction</h2>
+<div class="hero">
+<svg viewBox="0 0 120 120" id="face" aria-hidden="true"><path id="outline"/><path id="expression"/></svg>
+<div><span id="caption">Closest match</span><strong id="match">…</strong></div>
+</div>
+<div class="scores" id="scores"></div>
+<p class="note">Scores show how closely the audio matches each training label. A person’s feelings may differ.</p>
+</article>
+</section>
+<footer><span>MFCCs &nbsp;·&nbsp; 1D CNN &nbsp;·&nbsp; RAVDESS</span><span id="stat"></span></footer>
+</main>
+<dialog id="about">
+<form method="dialog"><button aria-label="Close" title="Close">×</button></form>
+<h2>How ToneLab works</h2>
+<p>Audio stays in this browser tab. Each clip is converted to mono at 16 kHz. Twenty Mel-frequency cepstral coefficients (MFCCs) describe the spectrum. Five other measurements capture energy, zero crossings, brightness, periodicity and pitch.</p>
+<p>Three convolutional neural networks scan the sequence and average their scores. The largest score determines the label. The scores are uncalibrated.</p>
+<h3>Speaker-independent test</h3>
+<p id="numbers"></p>
+<table><thead><tr><th>Actual ↓ / Predicted →</th><th>Happy</th><th>Sad</th><th>Angry</th></tr></thead><tbody id="matrix"></tbody></table>
+<p>All 576 clips use acted English speech. The model always chooses among three labels, even for neutral speech or background noise. Results may vary with accent, language and microphone. Use for learning only.</p>
+<h3>Source and licence</h3>
+<p>RAVDESS by Steven R. Livingstone and Frank A. Russo (2018), <a href="https://doi.org/10.5281/zenodo.1188976" target="_blank" rel="noopener">original recordings</a>. The audio subset was converted to mono 16 kHz and used for training. This project, including the examples and trained weights, is shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+</dialog>
+<script>
+'use strict';
+const model=@@MODEL@@, samples=@@SAMPLES@@, metrics=@@TEST@@;
+@@DSP@@
+@@UI@@
+</script>
+</body>
+</html>
