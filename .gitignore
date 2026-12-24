@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+retrained/
+.vscode/
+.env
+Thumbs.db
+.DS_Store

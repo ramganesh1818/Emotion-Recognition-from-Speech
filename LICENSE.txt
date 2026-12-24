@@ -1,0 +1,31 @@
+This educational project, including the converted audio subset, example clips,
+trained weights and project code, is shared under Creative Commons Attribution-
+NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Original recordings
+Steven R. Livingstone and Frank A. Russo (2018). The Ryerson Audio-Visual
+Database of Emotional Speech and Song (RAVDESS), version 1.0.0. Zenodo.
+https://doi.org/10.5281/zenodo.1188976
+Original archive Audio_Speech_Actors_01-24.zip
+Published MD5 bc696df654c87fed845eb13823edef8a
+
+Paper
+Livingstone SR, Russo FA (2018). The Ryerson Audio-Visual Database of Emotional
+Speech and Song (RAVDESS): A dynamic, multimodal set of facial and vocal
+expressions in North American English. PLoS ONE 13(5), e0196391.
+https://doi.org/10.1371/journal.pone.0196391
+
+Changes
+Selected only speech emotion codes 03, 04 and 05. Downmixed stereo to mono
+where needed and resampled 48 kHz PCM audio to 16 kHz PCM. Preserved the
+original filenames and actor numbers. Derived model features, weights and
+evaluation results from these recordings. The app embeds the three Actor 19
+clips 03-01-0X-01-01-02-19.wav with X equal to 3, 4 or 5, and adjusts volume
+for playback. The original creators do not endorse this project.
+
+Keep attribution, the licence link and a description of changes if sharing.
+Use for non-commercial purposes only. Share adaptations under the same licence.
+Third-party Python packages retain their respective licences and are installed
+separately. No warranty is provided.

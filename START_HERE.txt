@@ -1,0 +1,19 @@
+EMOTION RECOGNITION FROM SPEECH   |   ToneLab
+
+1. Right-click the downloaded ZIP in Windows and choose Extract All.
+2. Open the extracted EmotionSpeech folder.
+3. Double-click EmotionSpeech.html. Use Edge or Chrome.
+4. Try Happy, Sad and Angry. Press the round play button to hear each clip.
+5. Choose Record voice, allow microphone access, say a sentence, then click Stop.
+   You can also use Open audio and select a WAV file.
+
+The model is already trained. No installation, account or internet is needed to
+run the app. Keep the HTML file anywhere on your computer. The other files are
+for studying the project and retraining it.
+
+Only three labels are available. A result describes a match to acted speech.
+It cannot tell you what someone really feels.
+
+If the microphone is blocked, record with Windows Sound Recorder, save as WAV,
+and use Open audio. See README.md for the optional VS Code setup, test results,
+project explanation and troubleshooting. See LICENSE.txt for credit and reuse.
